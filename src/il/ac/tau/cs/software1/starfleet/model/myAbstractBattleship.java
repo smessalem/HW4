@@ -10,12 +10,12 @@ abstract class MyAbstractBattleship extends MyAbstractSpaceship {
         this.weapons = new HashSet<>();
     }
 
-    public Set<Weapon> getWeapons() {
+    public Set<Weapon> getWeapon() {
         return weapons;
     }
 
     @Override
     public int getFirePower() {
-        return this.getWeapons().stream().mapToInt(Weapon::getFirePower).sum() + super.getFirePower();
+        return this.getWeapon().stream().mapToInt(Weapon::getFirePower).sum() + super.getFirePower();
     }
 }
