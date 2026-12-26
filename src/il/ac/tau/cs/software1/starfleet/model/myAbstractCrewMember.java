@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
+import java.util.Objects;
+
 abstract class MyAbstractCrewMember implements CrewMember {
     private String name;
     private int age;
@@ -24,5 +26,18 @@ abstract class MyAbstractCrewMember implements CrewMember {
     @Override
     public int getYearsInService() {
         return YearsInService;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        MyAbstractCrewMember other = (MyAbstractCrewMember) obj;
+        return Objects.equals(name, other.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name);
     }
 }
