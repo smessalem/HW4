@@ -14,21 +14,6 @@ public class CrewWoman extends MyAbstractCrewMember {
 		super(name, age, yearsInService);
 	}
 
-	@Override
-	public String getName() {
-		return super.getName();
-	}
-
-	@Override
-	public int getAge() {
-		return super.getAge();
-	}
-
-	@Override
-	public int getYearsInService() {
-		return super.getYearsInService();
-	}
-
 	// TODO (Question 1): crew members also need equals and hashCode.
 	// Decide in which class they should be written.
 }

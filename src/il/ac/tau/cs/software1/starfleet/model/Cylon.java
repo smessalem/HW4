@@ -16,21 +16,6 @@ public class Cylon extends MyAbstractCrewMember {
 		this.modelNumber = modelNumber;
 	}
 
-	@Override
-	public String getName() {
-		return super.getName();
-	}
-
-	@Override
-	public int getAge() {
-		return super.getAge();
-	}
-
-	@Override
-	public int getYearsInService() {
-		return super.getYearsInService();
-	}
-
 	// The number of the model that this Cylon was built from (between 1 and 12)
 	public int getModelNumber() {
 		return modelNumber;
