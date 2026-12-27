@@ -5,11 +5,11 @@ abstract class MyAbstractSpaceship implements Spaceship {
     private String name;
     private int commissionYear;
     private float maximalSpeed;
-    private Set<CrewMember> crewMembers;
+    private Set<? extends CrewMember> crewMembers;
     private int firePower;
     private int annualMaintenanceCost;
 
-    public MyAbstractSpaceship(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, int annualMaintenanceCost) {
+    public MyAbstractSpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost) {
         this.name = name;
         this.commissionYear = commissionYear;
         this.maximalSpeed = maximalSpeed;
@@ -34,7 +34,7 @@ abstract class MyAbstractSpaceship implements Spaceship {
     }
 
     @Override
-    public Set<CrewMember> getCrewMembers() {
+    public Set<? extends CrewMember> getCrewMembers() {
         return crewMembers;
     }
 
