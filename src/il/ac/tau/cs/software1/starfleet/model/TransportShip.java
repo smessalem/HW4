@@ -34,6 +34,10 @@ public class TransportShip extends MyAbstractSpaceship {
 		return ANNUAL_MAINTENANCE_COST + (this.getCargoCapacity() * 5) + (this.getPassengerCapacity() * 3);
 	}
 
-	// TODO (Question 3): ships also need toString, equals and hashCode.
-	// Decide in which classes they should be written.
+	@Override
+	public String toString() {
+		String desc = super.toString();
+		desc += String.format("\n\tCargoCapacity=%d\n\tPassengerCapacity=%d", cargoCapacity, passengerCapacity);
+		return desc;
+	}
 }
