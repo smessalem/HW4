@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Comparator;
+import java.util.Collections;
 
 
 public class StarfleetManager {
@@ -14,9 +16,19 @@ public class StarfleetManager {
 	 * fire power, and then in descending order by commission year, and finally in ascending order by
 	 * name
 	 */
+
+	static Comparator<Spaceship> shipComparator = Comparator.comparing(Spaceship::getFirePower).reversed()
+			.thenComparing(Spaceship::getCommissionYear, Comparator.reverseOrder())
+			.thenComparing(Spaceship::getName);
+
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+		List<Spaceship> sortedFleet = new java.util.ArrayList<>(fleet);
+		Collections.sort(sortedFleet, shipComparator);
+		List<String> descriptions = new java.util.ArrayList<>();
+		for (Spaceship ship : sortedFleet) {
+			descriptions.add(ship.toString());
+		}
+		return descriptions;
 	}
 
 	/**
