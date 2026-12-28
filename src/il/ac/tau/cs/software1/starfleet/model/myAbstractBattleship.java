@@ -1,16 +1,16 @@
 package il.ac.tau.cs.software1.starfleet.model;
-import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
 
 abstract class MyAbstractBattleship extends MyAbstractSpaceship {
-    private Set<Weapon> weapons;
+    private List<Weapon> weapons;
 
-    public MyAbstractBattleship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost) {
-        super(name, commissionYear, maximalSpeed, crewMembers, annualMaintenanceCost);
-        this.weapons = new HashSet<>();
+    public MyAbstractBattleship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, List<Weapon> weapons) {
+        super(name, commissionYear, maximalSpeed, crewMembers);
+        this.weapons = weapons;
     }
 
-    public Set<Weapon> getWeapon() {
+    public List<Weapon> getWeapon() {
         return weapons;
     }
 
