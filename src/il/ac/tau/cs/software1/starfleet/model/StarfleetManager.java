@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Collections;
 
@@ -111,9 +112,23 @@ public class StarfleetManager {
 	 * Ships that have no officers are ignored.
 	 */
 	public static Map<Officer, Spaceship> getHighestRankingOfficerPerShip(Collection<Spaceship> fleet) {
-		// TODO (Question 8): implement
-		return null;
-
+		Map<Officer, Spaceship> commanderMap = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			Set<? extends CrewMember> crew = ship.getCrewMembers();
+			if (crew.stream().anyMatch(Officer.class :: isInstance)){ // Check if ship has Officers
+				Officer highestRankOfficer = null;
+				
+				for (CrewMember crewMember : crew) {
+					if (crewMember instanceof Officer crewOfficer) {
+						if (highestRankOfficer == null || crewOfficer.getRank().compareTo(highestRankOfficer.getRank()) > 0) {
+							highestRankOfficer = crewOfficer;
+						}
+					}
+				}
+				commanderMap.put(highestRankOfficer, ship);
+			}
+		}
+		return commanderMap;
 	}
 
 	/*
