@@ -18,6 +18,7 @@ public class Fighter extends MyAbstractBattleship {
 		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
 	}
 
+	@Override
 	public int getAnnualMaintenanceCost() {
 		return ANNUAL_MAINTENANCE_COST + this.getWeaponMaintenanceCost() + (int) (this.getMaximalSpeed() * 1000);
 	}

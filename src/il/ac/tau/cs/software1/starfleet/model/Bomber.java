@@ -19,6 +19,7 @@ public class Bomber extends MyAbstractBattleship {
 		this.numberOfTechnicians = numberOfTechnicians;
 	}
 	
+	@Override
 	public int getAnnualMaintenanceCost() {
 		return ANNUAL_MAINTENANCE_COST + ((this.getWeaponMaintenanceCost() * (10 - this.getNumberOfTechnicians()))/10);
 	}

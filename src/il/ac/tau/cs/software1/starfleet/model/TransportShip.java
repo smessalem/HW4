@@ -30,6 +30,7 @@ public class TransportShip extends MyAbstractSpaceship {
 		return this.passengerCapacity;
 	}
 
+	@Override
 	public int getAnnualMaintenanceCost() {
 		return ANNUAL_MAINTENANCE_COST + (this.getCargoCapacity() * 5) + (this.getPassengerCapacity() * 3);
 	}
