@@ -23,4 +23,11 @@ abstract class MyAbstractBattleship extends MyAbstractSpaceship {
     public int getFirePower() {
         return this.getWeapon().stream().mapToInt(Weapon::getFirePower).sum() + super.getFirePower();
     }
+
+    @Override
+    public String toString() {
+        String desc = super.toString();
+        desc += String.format("\n\tWeaponArray=%s", this.getWeapon().toString());
+        return desc;
+    }
 }
