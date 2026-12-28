@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -137,9 +138,26 @@ public class StarfleetManager {
 	 * The returned list is sorted ascendingly based on the number of occurrences, and ranks with the same
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
+
+	// static Comparator<Spaceship> shipComparator = Comparator.comparing(Spaceship::getFirePower).reversed()
+	// 		.thenComparing(Spaceship::getCommissionYear, Comparator.reverseOrder())
+	// 		.thenComparing(Spaceship::getName);
+
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> rankCountMap = new HashMap<>();
+		for (Spaceship ship : fleet) {
+			Set<? extends CrewMember> crew = ship.getCrewMembers();
+			if (crew.stream().anyMatch(Officer.class :: isInstance)){
+				for (CrewMember crewMember : crew) {
+					if (crewMember instanceof Officer crewOfficer) {
+						rankCountMap.put(crewOfficer.getRank(), rankCountMap.getOrDefault(crewOfficer.getRank(), 0) + 1);
+					}
+				}
+			}
+		}
+		List<Map.Entry<OfficerRank, Integer>> entryList = new ArrayList<>(rankCountMap.entrySet());
+		entryList.sort(Map.Entry.<OfficerRank, Integer>comparingByValue().thenComparing(Map.Entry.comparingByKey()));
+		return entryList;
 	}
 
 }
