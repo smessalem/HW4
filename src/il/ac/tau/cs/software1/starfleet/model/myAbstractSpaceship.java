@@ -7,15 +7,13 @@ abstract class MyAbstractSpaceship implements Spaceship {
     private float maximalSpeed;
     private Set<? extends CrewMember> crewMembers;
     private int firePower;
-    private int annualMaintenanceCost;
 
-    public MyAbstractSpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers, int annualMaintenanceCost) {
+    public MyAbstractSpaceship(String name, int commissionYear, float maximalSpeed, Set<? extends CrewMember> crewMembers) {
         this.name = name;
         this.commissionYear = commissionYear;
         this.maximalSpeed = maximalSpeed;
         this.crewMembers = crewMembers;
         this.firePower = 10; // Default fire power for all ships
-        this.annualMaintenanceCost = annualMaintenanceCost;
     }
 
     @Override
@@ -41,10 +39,5 @@ abstract class MyAbstractSpaceship implements Spaceship {
     @Override
     public int getFirePower() {
         return firePower;
-    }
-
-    @Override
-    public int getAnnualMaintenanceCost() {
-        return annualMaintenanceCost;
     }
 }
